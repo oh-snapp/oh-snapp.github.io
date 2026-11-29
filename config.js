@@ -46,8 +46,36 @@ const USER_CONFIG = {
 
   projects: [
     {
-      name: "Project Name",
-      desc: "Brief description of your project and its impact.",
+      name: "Predicting Skin Cancer Status",
+      desc: "Introduction to Statistical Models and Data Mining class project. Predicting skin cancer status through statistical models and machine learning. In particular, we utilized logistic regression, principal component regression, and partial least squares regression models with elastic net for regularization.",
+      tags: ["Python", "PyTorch"],
+      url:  "#",
+    },
+
+    {
+      name: "Conservation in Cambodia's Tatai Wildlife Sanctuary",
+      desc: "A remote sensing project looking into conservation progress and activity around the Tatai Wildlife Sanctuary. Created a time series NDVI and traffic analysis, and researched activity and plans within and around the Tatai and Cardamom rainforest region.",
+      tags: ["Python", "PyTorch"],
+      url:  "#",
+    },
+    
+    {
+      name: "Spotify Data Visualizations",
+      desc: "Working with 9 other students to visualize and model a Spotify dataset of 1686 songs to offer accurate recommendations and music genres that a given playlist or user would enjoy.",
+      tags: ["Python", "PyTorch"],
+      url:  "#",
+    },
+
+    {
+      name: "Fiat Ludum Game Jam - 1st Place",
+      desc: "Worked in a team of four to design and build a game in 72 hours. All assets were completely original. Contributed to storyboarding, dialogue, design, and drawing backgrounds and assets.",
+      tags: ["Python", "PyTorch"],
+      url:  "#",
+    },
+
+    {
+      name: "Valley of Emnity - Concept Artist & Asset Artist",
+      desc: "Tarot-based cowboy multiplayer party game. Created concept art for 3 characters, designed 1 tarot card, and created art for 2 minigames.",
       tags: ["Python", "PyTorch"],
       url:  "#",
     },
