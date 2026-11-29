@@ -9,7 +9,7 @@ const USER_CONFIG = {
   role:       "Statistics & Data Science Undergraduate",
   university: "UCLA",
   email:      "ohsknapp@g.ucla.edu",
-  bio:        "Fourth year Honors student majoring in Statistics & Data Science with a minor in Environmental Systems & Society and Geographic Information Systems & Technology. Lots of experience with short-term group projects across housing, environmental studies, and gaming- hoping to combine science with art through data visualizations and more.",
+  bio:        "Fourth year Honors student majoring in Statistics & Data Science with a minor in Environmental Systems & Society and Geographic Information Systems & Technology.",
   photo:      "",   // optional: path to your photo, e.g. "assets/photo.jpg"
 
   stats: [
@@ -22,7 +22,7 @@ const USER_CONFIG = {
     linkedin: "https://linkedin.com/in/sknapp27",
     github:  "https://github.com/oh-snapp",
     twitter: "",          // leave empty to hide
-    resume:      "Resume - Sophia Knapp.pdf",
+    cv:      "Resume - Sophia Knapp.pdf",
   },
 
   publications: [
