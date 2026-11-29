@@ -6,10 +6,10 @@
 const USER_CONFIG = {
   name:       "Sophia Knapp",
   initials:   "SK",
-  role:       "Undergraduate Student in Statistics & Data Science",
+  role:       "Honors Undergraduate Student in Statistics & Data Science",
   university: "UCLA",
   email:      "ohsknapp@g.ucla.edu",
-  bio:        "Fourth year Honors student majoring in Statistics & Data Science with a minor in Environmental Systems & Society and Geographic Information Systems & Technology.",
+  bio:        "Minor in Environmental Systems & Society and Geographic Information Systems & Technology. Insert 2nd sentence here.",
   photo:      "",   // optional: path to your photo, e.g. "assets/photo.jpg"
 
   stats: [
