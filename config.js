@@ -10,7 +10,7 @@ const USER_CONFIG = {
   university: "UCLA",
   email:      "ohsknapp@g.ucla.edu",
   bio:        "Minor in Environmental Systems & Society and Geographic Information Systems & Technology.",
-  photo:      "photo.jpg",   // optional: path to your photo, e.g. "assets/photo.jpg"
+  photo:      "photo.JPG",   // optional: path to your photo, e.g. "assets/photo.jpg"
 
   stats: [
     { value: "10+",  label: "Publications" },
@@ -65,6 +65,11 @@ const USER_CONFIG = {
   ],
 
   experience: [
-    { period: "Summer 2024", role: "Research Intern", institution: "Research Lab / Company" },
+    { period: "Fall 2025 - Present", role: "Research Assistant", institution: "UCLA Residential Life" },
+    { period: "Fall 2025 - Present", role: "Bonnie Reiss Fellow - Sustainable Food", institution: "UCOP Bonnie Reiss Climate Action Fellowship" },
+    { period: "Fall 2026 - Present", role: "President & Finance Coordinator", institution: "Gamers Without Labels" },
+    { period: "Fall 2025 - Present", role: "Marketing Director", institution: "National Student Data Corps at UCLA" },
+    { period: "Winter 2024 - Spring 2026", role: "Marketing Director", institution: "ACM at UCLA Board" },
+    { period: "Summer 2024 - Summer 2025", role: "Archery Instructor", institution: "Kings Mountain Archery" },
   ],
 };
