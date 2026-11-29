@@ -1,44 +1,39 @@
-// Theme Toggle
-const themeToggle = document.getElementById('themeToggle');
+// Theme toggle with localStorage
+const toggle = document.getElementById('themeToggle');
 const html = document.documentElement;
-const savedTheme = localStorage.getItem('theme') || 'light';
-html.setAttribute('data-theme', savedTheme);
+const saved = localStorage.getItem('ink-theme') || 'light';
+html.setAttribute('data-theme', saved);
 
-if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-    });
-}
-
-// Sidebar active link tracking
-const sideLinks = document.querySelectorAll('.side-link');
-const sections = document.querySelectorAll('.swiss-section');
-
-sideLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        sideLinks.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('ink-theme', next);
 });
 
-// Update active link on scroll
+// Vertical TOC active state via IntersectionObserver
+const sections = document.querySelectorAll('section[id], header[id]');
+const tocLinks = document.querySelectorAll('.toc-link');
+
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            const id = entry.target.id;
-            sideLinks.forEach(l => {
-                l.classList.toggle('active', l.getAttribute('href') === '#' + id);
-            });
+            tocLinks.forEach(l => l.classList.remove('active'));
+            const active = document.querySelector(`.toc-link[data-section="${entry.target.id}"]`);
+            if (active) active.classList.add('active');
         }
     });
-}, { threshold: 0.3 });
+}, { rootMargin: '-20% 0px -60% 0px' });
 
 sections.forEach(s => observer.observe(s));
+
+// Smooth scroll on TOC link click
+tocLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+});
 
 // Prevent placeholder href="#" links from scrolling to top
 document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
@@ -53,11 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
 function populateSimpleFields(cfg) {
   document.querySelectorAll('[data-config]').forEach(el => {
     const key = el.dataset.config;
-    if (cfg[key] !== undefined) el.textContent = cfg[key];
+    if (key === 'role_university') el.textContent = `${cfg.role} in Computer Science, ${cfg.university}`;
+    else if (cfg[key] !== undefined) el.textContent = cfg[key];
   });
   if (cfg.name) document.title = `${cfg.name} | Academic Homepage`;
   if (cfg.photo) {
-    const av = document.querySelector('.about-photo, .hero-photo');
+    const av = document.querySelector('.hero-photo');
     if (av) av.innerHTML = `<img src="${cfg.photo}" alt="${cfg.name}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`;
   }
 }
@@ -68,43 +64,38 @@ function boldName(authors, name) {
 }
 
 function populateLists(cfg) {
-  const pubList = document.getElementById('cfg-publications');
-  if (pubList && cfg.publications?.length) {
-    pubList.innerHTML = cfg.publications.map(p => `
-      <div class="pub-row">
-        <span class="pub-year-col">${p.year}</span>
-        <div class="pub-info">
-          <h3>${p.title}</h3>
-          <p class="pub-authors">${boldName(p.authors, cfg.name)}</p>
-          <p class="pub-venue">${p.venue}</p>
-        </div>
-        <div class="pub-actions">${Object.entries(p.links||{}).map(([k,v])=>`<a href="${v}">${k.toUpperCase()}</a>`).join('')}</div>
-      </div>`).join('');
+  const bibList = document.getElementById('cfg-publications');
+  if (bibList && cfg.publications?.length) {
+    bibList.innerHTML = cfg.publications.map(p => `
+      <li class="bib-entry">
+        <span class="bib-authors">${boldName(p.authors, cfg.name)}.</span>
+        <span class="bib-title">"${p.title}."</span>
+        <span class="bib-venue"><em>${p.venue}</em>, ${p.year}.</span>
+        <span class="bib-links">${Object.entries(p.links||{}).map(([k,v])=>`[<a href="${v}">${k.toUpperCase()}</a>]`).join(' ')}</span>
+      </li>`).join('');
   }
   const projCont = document.getElementById('cfg-projects');
   if (projCont && cfg.projects?.length) {
     projCont.innerHTML = cfg.projects.map(p => `
-      <div class="project-row">
+      <div class="project-entry">
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
-        <div class="tag-row">${(p.tags||[]).map(t=>`<span class="swiss-tag">${t}</span>`).join('')}</div>
-      </div>`).join('');
-  }
-  const newsCont = document.getElementById('cfg-news');
-  if (newsCont && cfg.news?.length) {
-    newsCont.innerHTML = cfg.news.map(n => `
-      <div class="news-row">
-        <span class="news-date-col">${n.date}</span>
-        <span class="news-badge-col">${n.badge.toUpperCase()}</span>
-        <span>${n.text}</span>
       </div>`).join('');
   }
   const expCont = document.getElementById('cfg-experience');
   if (expCont) {
     const edu = cfg.education||[], exp = cfg.experience||[];
-    let html = '';
-    if (edu.length) html += `<div class="exp-block"><h4 class="exp-cat">Education</h4>${edu.map(e=>`<div class="exp-row"><span class="exp-period-col">${e.period}</span><div><strong>${e.degree}</strong><p>${e.institution}</p></div></div>`).join('')}</div>`;
-    if (exp.length) html += `<div class="exp-block"><h4 class="exp-cat">Experience</h4>${exp.map(e=>`<div class="exp-row"><span class="exp-period-col">${e.period}</span><div><strong>${e.role}</strong><p>${e.institution}</p></div></div>`).join('')}</div>`;
-    if (html) expCont.innerHTML = html;
+    const items = [...edu.map(e=>({period:e.period, title:e.degree, sub:e.institution})), ...exp.map(e=>({period:e.period, title:e.role, sub:e.institution}))];
+    if (items.length) {
+      expCont.innerHTML = `<div class="timeline">${items.map(i=>`
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-period">${i.period}</span>
+            <h3>${i.title}</h3>
+            <p>${i.sub}</p>
+          </div>
+        </div>`).join('')}</div>`;
+    }
   }
 }
