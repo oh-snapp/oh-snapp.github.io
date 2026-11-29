@@ -10,7 +10,7 @@ const USER_CONFIG = {
   university: "UCLA",
   email:      "ohsknapp@g.ucla.edu",
   bio:        "Minor in Environmental Systems & Society and Geographic Information Systems & Technology.",
-  photo:      "",   // optional: path to your photo, e.g. "assets/photo.jpg"
+  photo:      "photo.jpg",   // optional: path to your photo, e.g. "assets/photo.jpg"
 
   stats: [
     { value: "10+",  label: "Publications" },
@@ -60,7 +60,8 @@ const USER_CONFIG = {
 
   education: [
     { period: "2023–2027", degree: "B.S. in Statistics & Data Science", institution: "UCLA" },
-    { period: "2016–2020",    degree: "B.S. in Computer Science",  institution: "Your University" },
+    { period: "Summer 2024",    degree: "Study Abroad in Nantes, France",  institution: "UCLA" },
+    { period: "2019-2023",    degree: "Valedictorian",  institution: "Mercy High School Burlingame" },
   ],
 
   experience: [
