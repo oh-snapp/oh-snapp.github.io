@@ -4,11 +4,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const USER_CONFIG = {
-  name:       "Your Name",
-  initials:   "YN",
-  role:       "PhD Candidate",
-  university: "Your University",
-  email:      "your.email@university.edu",
+  name:       "Sophia Knapp",
+  initials:   "SK",
+  role:       "Statistics & Data Science Undergraduate Student",
+  university: "UCLA",
+  email:      "ohsknapp@g.ucla.edu",
   bio:        "Exploring the frontiers of your research area, machine learning, and artificial intelligence. Building intelligent systems that advance scientific discovery.",
   photo:      "",   // optional: path to your photo, e.g. "assets/photo.jpg"
 
