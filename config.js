@@ -6,7 +6,7 @@
 const USER_CONFIG = {
   name:       "Sophia Knapp",
   initials:   "SK",
-  role:       "Statistics & Data Science Undergraduate",
+  role:       "Undergraduate Student in Statistics & Data Science",
   university: "UCLA",
   email:      "ohsknapp@g.ucla.edu",
   bio:        "Fourth year Honors student majoring in Statistics & Data Science with a minor in Environmental Systems & Society and Geographic Information Systems & Technology.",
