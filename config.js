@@ -9,7 +9,7 @@ const USER_CONFIG = {
   role:       "Honors Undergraduate Student in Statistics & Data Science",
   university: "UCLA",
   email:      "ohsknapp@g.ucla.edu",
-  bio:        "Minor in Environmental Systems & Society and Geographic Information Systems & Technology. Insert 2nd sentence here.",
+  bio:        "Minor in Environmental Systems & Society and Geographic Information Systems & Technology.",
   photo:      "",   // optional: path to your photo, e.g. "assets/photo.jpg"
 
   stats: [
@@ -59,7 +59,7 @@ const USER_CONFIG = {
   ],
 
   education: [
-    { period: "2020–Present", degree: "Ph.D. in Computer Science", institution: "Your University" },
+    { period: "2023–2027", degree: "B.S. in Statistics & Data Science", institution: "UCLA" },
     { period: "2016–2020",    degree: "B.S. in Computer Science",  institution: "Your University" },
   ],
 
