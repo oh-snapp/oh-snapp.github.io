@@ -82,10 +82,26 @@ function populateLists(cfg) {
         <p>${p.desc}</p>
       </div>`).join('');
   }
+  const eduCont = document.getElementById('cfg-education');
+  if (eduCont) {
+    const edu = cfg.education||[];
+    const items = [...edu.map(e=>({period:e.period, title:e.degree, sub:e.institution}))];
+    if (items.length) {
+      eduCont.innerHTML = `<div class="timeline">${items.map(i=>`
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-period">${i.period}</span>
+            <h3>${i.title}</h3>
+            <p>${i.sub}</p>
+          </div>
+        </div>`).join('')}</div>`;
+    }
+  }
   const expCont = document.getElementById('cfg-experience');
   if (expCont) {
-    const edu = cfg.education||[], exp = cfg.experience||[];
-    const items = [...edu.map(e=>({period:e.period, title:e.degree, sub:e.institution})), ...exp.map(e=>({period:e.period, title:e.role, sub:e.institution}))];
+    const exp = cfg.experience||[];
+    const items = [...exp.map(e=>({period:e.period, title:e.role, sub:e.institution}))];
     if (items.length) {
       expCont.innerHTML = `<div class="timeline">${items.map(i=>`
         <div class="timeline-item">
